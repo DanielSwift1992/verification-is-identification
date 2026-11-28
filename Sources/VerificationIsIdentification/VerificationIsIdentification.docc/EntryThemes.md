@@ -8,7 +8,7 @@ This page lists the thirty-five papers under seven themes. It adds no claim. Eac
 
 - <doc:verification_is_identification>: 31 statements. A finite structure exists.
 - <doc:solvability_criterion>: 6 statements. This paper specifies one sufficient architecture for certified search: represent a candidate family, relate it to the intended task, delimit a search region, and check supplied candidates until an adequate witness is found or the declared budget ends.
-- <doc:existence_is_finite>: 17 statements. Which conditions force a form to have one recoverable finite construction, and how much of its medium do those conditions determine?
+- <doc:existence_is_finite>: 18 statements. Which conditions force a form to have one recoverable finite construction, and how much of its medium do those conditions determine?
 - <doc:permission_is_existence>: 6 statements. A law can be written two ways: as a list of prohibitions patrolled by a judge, or as a finite vocabulary in which the illegal cannot be said.
 
 ### Records and agreement

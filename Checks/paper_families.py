@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory(prefix='vi-paper-families-') as scratch:
     docc = Path(scratch) / 'test.docc'
     shutil.copytree(PAPERS.parent, docc)
     papers = docc / 'Papers'
-    run('complete corpus', ['papers', papers], diagnostic='35 papers, 75 pages, 368 labelled addresses')
+    run('complete corpus', ['papers', papers], diagnostic='35 papers, 75 pages, 369 labelled addresses')
     run('quotes in complete corpus', ['quotes', papers])
     run('provenance in complete corpus', ['lint', ROOT / 'Sources/VerificationIsIdentification', '--docc', docc, '--strict'])
     addresses = json.loads(run('actual declarations', ['papers', papers, '--addresses']).stdout)
@@ -67,20 +67,20 @@ with tempfile.TemporaryDirectory(prefix='vi-paper-families-') as scratch:
     example = papers / 'permanence_is_resistance__support_renewal.md'
     original = example.read_bytes()
     example.write_text(example.read_text() + '\n```markdown\n### M99999\n\n**M99999 (example only).**\n```\n')
-    run('fenced label is not a declaration', ['papers', papers], diagnostic='368 labelled addresses')
+    run('fenced label is not a declaration', ['papers', papers], diagnostic='369 labelled addresses')
     example.write_bytes(original)
     fake = '\n### M99999\n\n**M99999 (example only).**\n'
     fence_cases = [
-        ('long backticks contain short backticks', '````markdown\n```\n' + fake + '````\n', 368),
-        ('long tildes contain short tildes', '~~~~markdown\n~~~\n' + fake + '~~~~\n', 368),
-        ('wrong fence mark cannot close', '````\n~~~~\n' + fake + '````\n', 368),
-        ('closing fence cannot carry info', '```\n```markdown\n' + fake + '```\n', 368),
-        ('three spaces admit a fence', '   ```\n' + fake + '   ```\n', 368),
-        ('four spaces do not open a fence', '    ```\n' + fake, 369),
-        ('backtick info cannot contain backticks', '```bad`info\n' + fake, 369),
-        ('longer fence closes', '````\nexample\n`````\n' + fake, 369),
-        ('fenced doc links do not resolve', '```\n<doc:learning_is_liquid__missing>\n```\n', 368),
-        ('fenced own heading is not a duplicate', '```\n### M64o\n```\n', 368),
+        ('long backticks contain short backticks', '````markdown\n```\n' + fake + '````\n', 369),
+        ('long tildes contain short tildes', '~~~~markdown\n~~~\n' + fake + '~~~~\n', 369),
+        ('wrong fence mark cannot close', '````\n~~~~\n' + fake + '````\n', 369),
+        ('closing fence cannot carry info', '```\n```markdown\n' + fake + '```\n', 369),
+        ('three spaces admit a fence', '   ```\n' + fake + '   ```\n', 369),
+        ('four spaces do not open a fence', '    ```\n' + fake, 370),
+        ('backtick info cannot contain backticks', '```bad`info\n' + fake, 370),
+        ('longer fence closes', '````\nexample\n`````\n' + fake, 370),
+        ('fenced doc links do not resolve', '```\n<doc:learning_is_liquid__missing>\n```\n', 369),
+        ('fenced own heading is not a duplicate', '```\n### M64o\n```\n', 369),
     ]
     for name, appendix, count in fence_cases:
         example.write_text(original.decode() + '\n' + appendix)

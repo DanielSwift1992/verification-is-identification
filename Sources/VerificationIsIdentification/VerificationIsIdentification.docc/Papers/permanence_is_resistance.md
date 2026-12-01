@@ -30,7 +30,7 @@ Statements on this page:
 
 Parts in reading order:
 
-- <doc:permanence_is_resistance__forced_answers>: M71–M71v, 23 statements.
+- <doc:permanence_is_resistance__forced_answers>: M71–M71w, 24 statements.
 - <doc:permanence_is_resistance__cost>: M24–M28, 6 statements.
 - <doc:permanence_is_resistance__records_entropy>: M29–M49, 21 statements.
 - <doc:permanence_is_resistance__retention>: M50–M64, 16 statements.
